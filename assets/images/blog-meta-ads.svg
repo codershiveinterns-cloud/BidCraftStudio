@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" fill="none" role="img" aria-labelledby="metaTitle">
+  <title id="metaTitle">Meta Ads Creative Testing Matrix</title>
+  <rect width="640" height="380" fill="#1C1919"/>
+  <circle cx="104" cy="64" r="110" fill="#9E2235" fill-opacity="0.18"/>
+  <circle cx="576" cy="330" r="110" fill="#C05A24" fill-opacity="0.16"/>
+
+  <!-- Grid Title -->
+  <text x="48" y="54" fill="#E2B7BF" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">SYSTEMATIC CREATIVE SPRINT</text>
+  <text x="48" y="82" fill="#FBF8F4" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">Hook × Format × Frequency Matrix</text>
+
+  <!-- Column Headers -->
+  <text x="234" y="124" text-anchor="middle" fill="#B5A89F" font-family="JetBrains Mono, monospace" font-size="10">REELS 9:16</text>
+  <text x="384" y="124" text-anchor="middle" fill="#B5A89F" font-family="JetBrains Mono, monospace" font-size="10">STATIC 4:5</text>
+  <text x="534" y="124" text-anchor="middle" fill="#B5A89F" font-family="JetBrains Mono, monospace" font-size="10">CAROUSEL</text>
+
+  <!-- Row Labels -->
+  <text x="48" y="172" fill="#F1EBE2" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">01 · Problem Hook</text>
+  <text x="48" y="236" fill="#F1EBE2" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">02 · Product Proof</text>
+  <text x="48" y="300" fill="#F1EBE2" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">03 · Offer Framing</text>
+
+  <!-- Row 1 Cards -->
+  <rect x="172" y="140" width="124" height="52" rx="10" fill="#9E2235"/>
+  <text x="234" y="163" text-anchor="middle" fill="#FBF8F4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST A1</text>
+  <text x="234" y="180" text-anchor="middle" fill="#F8E8EB" font-family="DM Sans, sans-serif" font-size="10">Thumb-Stop Check</text>
+
+  <rect x="322" y="140" width="124" height="52" rx="10" fill="#2A2424" stroke="#473D3B"/>
+  <text x="384" y="163" text-anchor="middle" fill="#F1EBE2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST A2</text>
+  <text x="384" y="180" text-anchor="middle" fill="#B5A89F" font-family="DM Sans, sans-serif" font-size="10">Contrast Headline</text>
+
+  <rect x="472" y="140" width="124" height="52" rx="10" fill="#2A2424" stroke="#473D3B"/>
+  <text x="534" y="163" text-anchor="middle" fill="#F1EBE2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST A3</text>
+  <text x="534" y="180" text-anchor="middle" fill="#B5A89F" font-family="DM Sans, sans-serif" font-size="10">Myth vs Reality</text>
+
+  <!-- Row 2 Cards -->
+  <rect x="172" y="204" width="124" height="52" rx="10" fill="#2A2424" stroke="#473D3B"/>
+  <text x="234" y="227" text-anchor="middle" fill="#F1EBE2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST B1</text>
+  <text x="234" y="244" text-anchor="middle" fill="#B5A89F" font-family="DM Sans, sans-serif" font-size="10">Unboxing / Demo</text>
+
+  <rect x="322" y="204" width="124" height="52" rx="10" fill="#C05A24"/>
+  <text x="384" y="227" text-anchor="middle" fill="#FBF8F4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST B2</text>
+  <text x="384" y="244" text-anchor="middle" fill="#FBEDE5" font-family="DM Sans, sans-serif" font-size="10">Spec Callout Card</text>
+
+  <rect x="472" y="204" width="124" height="52" rx="10" fill="#2A2424" stroke="#473D3B"/>
+  <text x="534" y="227" text-anchor="middle" fill="#F1EBE2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST B3</text>
+  <text x="534" y="244" text-anchor="middle" fill="#B5A89F" font-family="DM Sans, sans-serif" font-size="10">How-It-Works 4x</text>
+
+  <!-- Row 3 Cards -->
+  <rect x="172" y="268" width="124" height="52" rx="10" fill="#2A2424" stroke="#473D3B"/>
+  <text x="234" y="291" text-anchor="middle" fill="#F1EBE2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST C1</text>
+  <text x="234" y="308" text-anchor="middle" fill="#B5A89F" font-family="DM Sans, sans-serif" font-size="10">Founder Direct</text>
+
+  <rect x="322" y="268" width="124" height="52" rx="10" fill="#2A2424" stroke="#473D3B"/>
+  <text x="384" y="291" text-anchor="middle" fill="#F1EBE2" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST C2</text>
+  <text x="384" y="308" text-anchor="middle" fill="#B5A89F" font-family="DM Sans, sans-serif" font-size="10">Bundle Pricing</text>
+
+  <rect x="472" y="268" width="124" height="52" rx="10" fill="#2E523E"/>
+  <text x="534" y="291" text-anchor="middle" fill="#FBF8F4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TEST C3</text>
+  <text x="534" y="308" text-anchor="middle" fill="#E5EFE9" font-family="DM Sans, sans-serif" font-size="10">Retarget FAQ</text>
+
+  <!-- Bottom Guardrail Strip -->
+  <rect x="48" y="336" width="548" height="24" rx="12" fill="#272222"/>
+  <circle cx="68" cy="348" r="4" fill="#C05A24"/>
+  <text x="80" y="352" fill="#D4C8BA" font-family="JetBrains Mono, monospace" font-size="10">GUARDRAIL: Rotate creatives when 7-day frequency climbs and hold rate decays</text>
+</svg>

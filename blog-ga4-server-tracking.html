@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clean Conversion Tracking With GA4, Enhanced Conversions &amp; GTM — BidCraft Studio</title>
+  <meta name="description" content="Practical guide to fixing double-counted conversions, payment gateway referrals, GA4 key events, Enhanced Conversions, and Meta CAPI deduplication.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.svg" alt="" width="38" height="38" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name">BidCraft Studio</span>
+          <span class="brand-tag">Paid Media &amp; Performance Ads</span>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="blogs.html" class="nav-link" aria-current="page">Blogs</a></li>
+        <li class="affiliate-nav-item" data-affiliate-nav>
+          <button type="button" class="nav-link affiliate-trigger" data-affiliate-trigger aria-expanded="false" aria-controls="affiliate-popover" aria-haspopup="true">
+            Affiliate
+            <svg class="affiliate-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="affiliate-popover" class="affiliate-popover" role="region" aria-label="Affiliate disclosure">
+            <span class="affiliate-popover-label">Affiliate Disclosure</span>
+            <p>some links on this website is Affiliate links. we may earn a commission at no extra cost to you. Our content remains independent and research based</p>
+          </div>
+        </li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary btn-sm">Book Ad Audit</a>
+        <button type="button" class="nav-toggle" data-drawer-open aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+  <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true" aria-label="Mobile navigation">
+    <div class="drawer-head">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.svg" alt="" width="34" height="34" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name">BidCraft Studio</span>
+          <span class="brand-tag">Bengaluru · IN</span>
+        </span>
+      </a>
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="blogs.html" aria-current="page">Blogs</a></li>
+      <li>
+        <button type="button" class="drawer-affiliate-btn" data-mobile-affiliate-toggle aria-expanded="false" aria-controls="mobile-affiliate-box">
+          Affiliate Disclosure
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div id="mobile-affiliate-box" class="drawer-affiliate-box" data-mobile-affiliate-box hidden>
+          some links on this website is Affiliate links. we may earn a commission at no extra cost to you. Our content remains independent and research based
+        </div>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <a href="contact.html" class="btn btn-primary">Book Ad Audit</a>
+      <a href="tel:+919845072319" class="btn btn-secondary btn-sm">+91 98450 72319</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="blogs.html">Blogs</a>
+          <span aria-hidden="true">/</span>
+          <span>Tracking &amp; CRO</span>
+        </nav>
+        <span class="eyebrow eyebrow-sage">Tracking &amp; Measurement</span>
+        <h1>Clean Conversion Tracking With GA4, Enhanced Conversions &amp; GTM</h1>
+        <div class="article-meta-bar">
+          <div>Author: <strong>Siddharth Nair</strong></div>
+          <div>Reading Time: <strong>9 min</strong></div>
+          <div>Category: <strong>Tracking &amp; CRO</strong></div>
+          <div>Focus: <strong>GA4 · GTM · CAPI</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="section">
+      <div class="container-narrow prose">
+        <figure class="article-cover" style="margin-top: 0;">
+          <img src="assets/images/blog-tracking.svg" width="640" height="380" alt="Dual client and server GTM tracking architecture showing event_id deduplication">
+        </figure>
+
+        <p>Before changing a single bid strategy, confirm your conversion data matches reality. A surprising number of Indian websites either under-report mobile conversions due to browser privacy rules or double-count orders every time a shopper refreshes the thank-you page on slow cellular data.</p>
+
+        <h2>1. Never Trigger Purchases Solely on Pageview URLs</h2>
+        <p>URL-based thank-you triggers fire again whenever a buyer hits reload, bookmarks their receipt, or reopens the link from an email. Instead, fire conversion tags off a deterministic <strong>data layer event</strong> populated with a unique <code>transaction_id</code> (or lead submission ID).</p>
+
+        <div class="formula-box">
+          window.dataLayer = window.dataLayer || [];<br>
+          window.dataLayer.push({<br>
+          &nbsp;&nbsp;event: "purchase",<br>
+          &nbsp;&nbsp;event_id: "ord_2026_88412",<br>
+          &nbsp;&nbsp;ecommerce: { transaction_id: "88412", currency: "INR", value: 2499 }<br>
+          });
+        </div>
+
+        <h2>2. Pair Browser + Server Events With One Deduplication ID</h2>
+        <p>If you send purchase or lead events from both the browser (Meta Pixel / GA4 Web) and a server-side GTM container (Meta CAPI / server measurement), platforms must know both payloads describe the same action. Pass the exact same <code>event_id</code> and event name from both channels so Meta deduplicates them cleanly inside Events Manager.</p>
+
+        <h2>3. Enable Google Ads Enhanced Conversions</h2>
+        <p>Standard cookies drop off across devices—for example, when someone clicks a Search ad on their office laptop and finishes a form on their phone. Enhanced Conversions hashes consented first-party fields (email or phone number in E.164 Indian format such as <code>+91...</code>) using SHA-256 before matching back to logged-in Google sessions.</p>
+
+        <h2>4. Exclude Indian Payment Gateways in GA4</h2>
+        <p>One of the quickest fixes we apply during audits is GA4 unwanted referral exclusion. If buyers step out to Razorpay, Cashfree, PayU, or PhonePe UPI portals and return to your confirmation page, GA4 can break the session and credit the sale to the payment gateway instead of your paid campaign.</p>
+        <ul>
+          <li>Open <strong>GA4 Admin → Data Streams → Configure tag settings → List unwanted referrals</strong>.</li>
+          <li>Add the exact payment gateway domains used by your checkout flow.</li>
+          <li>Cross-check order totals in GA4 against your actual Shopify, WooCommerce, or ERP backend every month—small variance is normal, a 30%+ gap demands debugging.</li>
+        </ul>
+
+        <h2>5. Separate Primary Bidding Goals From Micro-Events</h2>
+        <p>Adding to cart, clicking a WhatsApp icon, and scrolling 75% are useful diagnostic signals—but they should be marked <strong>Secondary (observation only)</strong> in Google Ads unless they truly represent your end goal. Feed Primary bidding strictly qualified leads or verified purchases.</p>
+
+        <div class="callout" style="margin-top: 32px;">
+          <div class="callout-title">Privacy Reminder</div>
+          <p>Ensure first-party hashing, cookies, and server-side tagging align with your published consent disclosures and applicable laws, including India’s Digital Personal Data Protection Act, 2023.</p>
+        </div>
+
+        <div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="contact.html" class="btn btn-primary">Request a Tracking Audit</a>
+          <a href="blogs.html" class="btn btn-secondary">← Back to All Articles</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <section class="contact-band" aria-label="Direct contact information">
+    <div class="container">
+      <div class="contact-band-grid">
+        <div class="contact-band-item">
+          <div class="contact-band-label">Lead Strategist</div>
+          <div class="contact-band-value">Siddharth Nair</div>
+          <div class="contact-band-sub">Founder &amp; Lead Media Strategist</div>
+        </div>
+        <div class="contact-band-item">
+          <div class="contact-band-label">Phone (India)</div>
+          <div class="contact-band-value"><a href="tel:+919845072319">+91 98450 72319</a></div>
+          <div class="contact-band-sub">Mon – Sat, 9:30 AM – 6:30 PM IST</div>
+        </div>
+        <div class="contact-band-item">
+          <div class="contact-band-label">Email Desk</div>
+          <div class="contact-band-value"><a href="mailto:hello@bidcraftstudio.in">hello@bidcraftstudio.in</a></div>
+          <div class="contact-band-sub">Replies within 1 business day</div>
+        </div>
+        <div class="contact-band-item">
+          <div class="contact-band-label">Studio Address</div>
+          <div class="contact-band-value" style="font-size: 13.5px; font-weight: 600;">508, Residency Courtyard, MG Road, Ashok Nagar, Bengaluru, Karnataka 560025, India</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <img src="assets/favicon.svg" alt="" width="36" height="36" class="brand-mark">
+            <span class="brand-text">
+              <span class="brand-name">BidCraft Studio</span>
+              <span class="brand-tag">Paid Media &amp; Performance Ads</span>
+            </span>
+          </a>
+          <p class="footer-desc">Independent performance marketing studio in Bengaluru specializing in Google Search/Shopping, Meta Ads, YouTube remarketing, conversion landing pages, and GA4 server-side tracking.</p>
+          <p class="footer-affiliate-note">some links on this website is Affiliate links. we may earn a commission at no extra cost to you. Our content remains independent and research based</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Studio</a></li>
+            <li><a href="services.html">Services &amp; Matrix</a></li>
+            <li><a href="blogs.html">Research Blogs</a></li>
+            <li><a href="contact.html">Contact &amp; Audit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Legal Pages</h3>
+          <ul class="footer-list">
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="cookies-policy.html">Cookies Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Direct Contact</h3>
+          <ul class="footer-list">
+            <li><strong>Siddharth Nair</strong><br><span style="font-size: 12.5px; color: #B5A79C;">Founder &amp; Lead Media Strategist</span></li>
+            <li><a href="tel:+919845072319">+91 98450 72319</a></li>
+            <li><a href="mailto:hello@bidcraftstudio.in">hello@bidcraftstudio.in</a></li>
+            <li style="font-size: 13px; line-height: 1.55;">508, Residency Courtyard, MG Road, Ashok Nagar, Bengaluru, Karnataka 560025, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span data-current-year>2026</span> BidCraft Studio. All rights reserved. Operated from Bengaluru, India.</p>
+        <div class="footer-legal-pills" aria-label="Legal policy links">
+          <a href="privacy-policy.html" class="legal-pill-btn">Privacy Policy</a>
+          <a href="cookies-policy.html" class="legal-pill-btn">Cookies Policy</a>
+          <a href="terms-and-conditions.html" class="legal-pill-btn">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

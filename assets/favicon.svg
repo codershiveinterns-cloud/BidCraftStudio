@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#1C1919"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#9E2235" stroke-width="2" stroke-opacity="0.55"/>
+  <!-- Stylized ascending bid bars + target crosshair representing BidCraft Studio -->
+  <rect x="14" y="36" width="8" height="14" rx="2.5" fill="#FBF8F4" fill-opacity="0.88"/>
+  <rect x="26" y="27" width="8" height="23" rx="2.5" fill="#C05A24"/>
+  <rect x="38" y="16" width="8" height="34" rx="2.5" fill="#9E2235"/>
+  <path d="M16 29L29 19L42 12L50 16" stroke="#FBF8F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="12" r="3.5" fill="#FBF8F4" stroke="#9E2235" stroke-width="2"/>
+  <circle cx="50" cy="48" r="2.5" fill="#2E523E"/>
+</svg>
